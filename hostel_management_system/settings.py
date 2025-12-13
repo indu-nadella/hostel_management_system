@@ -88,7 +88,7 @@ if os.environ.get('RENDER'):
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
-            "NAME": os.environ.get("MYSQL_DATABASE"),
+            "NAME": os.environ.get("MYSQLDATABASE"),
             "USER": os.environ.get("MYSQLUSER"),
             "PASSWORD": os.environ.get("MYSQLPASSWORD"),
             "HOST": os.environ.get("MYSQLHOST"),
@@ -98,12 +98,8 @@ if os.environ.get('RENDER'):
 else:   # Local MySQL
     DATABASES = {
         "default": {
-            "ENGINE": "django.db.backends.mysql",
-            "NAME": "hostel_db",
-            "USER": "root",
-            "PASSWORD": "Indu@6304626984",
-            "HOST": "127.0.0.1",
-            "PORT": "3306",
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
 
