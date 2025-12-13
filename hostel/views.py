@@ -74,7 +74,7 @@ def edit_person(request,id):
 
 def delete_person(request,id):
     data=HostelPersonDetails.objects.get(id=id)
-    data=delete()
+    data.delete()
     return redirect('person')
 
 def add_fee(request):
@@ -108,7 +108,7 @@ def edit_fee(request,id):
 
 def delete_fee(request,id):
     data=HostelFeeDetails.objects.get(id=id)
-    data=delete()
+    data.delete()
     return redirect('fee')
 
 def add_menu(request):
