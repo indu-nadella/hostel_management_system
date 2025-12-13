@@ -69,7 +69,7 @@ def edit_person(request,id):
            form.save()
            return redirect('person')
     else:
-        form=person_details()
+        form=person_details(instance=data)
     return render(request,'frontend/add_person.html',{'form':form})
 
 def delete_person(request,id):
@@ -103,7 +103,7 @@ def edit_fee(request,id):
         else:
            print(form.errors)
     else:
-        form=fee_details()
+        form=fee_details(instance=data)
     return render(request,'frontend/add_fee.html',{'form':form})
 
 def delete_fee(request,id):
@@ -137,7 +137,7 @@ def edit_menu(request,id):
         else:
            print(form.errors)
     else:
-        form=menu_details()
+        form=menu_details(instance=data)
     return render(request,'frontend/add_menu.html',{'form':form})
 
 def delete_menu(request,id):
