@@ -142,5 +142,5 @@ def edit_menu(request,id):
 
 def delete_menu(request,id):
     data=HostelMenu.objects.get(id=id)
-    data=delete()
+    data.delete()
     return redirect('menu')
